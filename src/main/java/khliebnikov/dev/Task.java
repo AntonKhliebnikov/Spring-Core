@@ -2,20 +2,20 @@ package khliebnikov.dev;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
-import org.springframework.context.annotation.Scope;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.concurrent.ThreadLocalRandom;
-
 @Component("main-task")
-@Scope("prototype")
 public class Task {
     private final String name;
-    private final long duration;
+    private final Integer duration;
 
-    public Task() {
-        this.name = "task-" + ThreadLocalRandom.current().nextInt();
-        this.duration = 60L;
+    public Task(
+            @Value("${task.name}") String name,
+            @Value("${task.duration}") Integer duration
+    ) {
+        this.name = name;
+        this.duration = duration;
         System.out.println("call task constructor");
     }
 
