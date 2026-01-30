@@ -21,12 +21,12 @@ public class Task {
 
     @PostConstruct
     public void postConstruct() {
-        System.out.println("task post construct");
+//        System.out.println("task post construct");
     }
 
     @PreDestroy
     public void preDestroy() {
-        System.out.println("task pre destroy");
+//        System.out.println("task pre destroy");
     }
 
     public String getName() {
