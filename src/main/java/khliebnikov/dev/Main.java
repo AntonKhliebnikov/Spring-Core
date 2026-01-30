@@ -7,15 +7,12 @@ public class Main {
         AnnotationConfigApplicationContext context =
                 new AnnotationConfigApplicationContext("khliebnikov.dev");
 
-        Task task1 = context.getBean(Task.class);
-        Task task2 = context.getBean(Task.class);
-
-        System.out.println(task1 == task2);
-
         TaskManager taskManager = context.getBean(TaskManager.class);
         taskManager.printTask();
 
         TaskExecutor taskExecutor = context.getBean(TaskExecutor.class);
         taskExecutor.executeTask();
+
+        context.close();
     }
 }

@@ -1,8 +1,12 @@
 package khliebnikov.dev;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 @Component
+//@Scope("prototype")
 public class TaskManager {
     private final Task task;
 
@@ -18,5 +22,13 @@ public class TaskManager {
         }
     }
 
+    @PostConstruct
+    public void postConstruct() {
+        System.out.println("task manager post construct");
+    }
 
+    @PreDestroy
+    public void preDestroy() {
+        System.out.println("task manager pre destroy");
+    }
 }
